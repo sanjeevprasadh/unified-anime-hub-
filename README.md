@@ -27,10 +27,13 @@ Unified Anime Hub is planned as a **unified workspace on top of the trackers fan
 - **Crowdsourced regional dub verification** — fan Yes/No votes per language, approximate dubbed episode counts, optional platform name (plain text, never links). Voters stay anonymous.
 - **Multi-source ratings** — AniList, MyAnimeList, Kitsu, IMDb and more, cached server-side with “last updated” timestamps.
 - **Public `/@username` profiles** — separated top shelves (Top Anime Series / Movies / Manga & Manhwa / Characters / Authors / Directors), external tracker profile links, optional theme colours and sandboxed custom CSS.
-- **Discovery & planning** — advanced multi-filter search, seasonal calendar with timezone conversion, watch/read pace estimator, filler/canon guides, watch-order maps, manga pickup indexer, OP/ED credits (text only), spoiler-safe tags.
+- **Discovery & planning** — advanced multi-filter search, seasonal calendar with timezone conversion and separate sub/dub release times, catch-up queue (watched vs aired vs total), watch/read pace estimator, hiatus-return alerts with private pause notes, filler/canon guides, watch-order maps, manga pickup indexer, OP/ED credits (text only), spoiler-safe tags.
+- **Honest sync** — a loss report before any migration (rounded scores, unmappable titles, custom lists that cannot move), a list health check, user-fixable ID mappings, and a visible sync log with undo. No silent overwrites, ever.
 - **Later phases** — an optional native tracker as an equal peer (never forced), adapted light/web novel tracking, community awards, open database dumps, and cross-platform apps.
 
 Full detail: [docs/master-planning-guide.md](docs/master-planning-guide.md) and [ROADMAP.md](ROADMAP.md).
+
+**Internal tracker plan:** [docs/internal-tracker-principles-and-plan.md](docs/internal-tracker-principles-and-plan.md) — research on features fans say are missing from today's trackers (sync loss reports, sub/dub release calendars, catch-up queues, hiatus alerts, shareable profile cards), the working principles of the sync manager + optional native tracker, and the phased build plan with acceptance tests. Community discussion welcome via issues.
 
 ## How it will be built
 
