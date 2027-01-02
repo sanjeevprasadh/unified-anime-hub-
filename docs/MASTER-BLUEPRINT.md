@@ -52,7 +52,10 @@ survive for decades because it depends on no single person or company.
    decisions by consensus in the open.
 4. **No revenue trackers, no data selling.** No ad-tech, no behavioural
    profiling. Only anonymous counters fans directly benefit from (top
-   searched, award tallies), never linked to identities.
+   searched, award tallies), never linked to identities. These counters are
+   computed **only from actions on our own platform** (our searches, our
+   votes, our native records) — never by reading, harvesting or analysing
+   anyone's external tracker account through any API.
 5. **Donations only, public ledger.** Hosting/domain/API/app-store costs
    only. **0% developer or maintainer stipends.** Every transaction visible.
 6. **Your tracker data stays yours.** Linked accounts are used only with your
@@ -269,11 +272,64 @@ with three trackers loses nothing by also enabling it.
 
 ### 4.20 Wider ecosystem, gated (Phase 4, community vote)
 
-Donghua and adapted games as catalog neighbours where they connect to anime
-franchises; scene-identification bridge (trace.moe-style, metadata answer
-only); public API for fan developers with the same privacy rules; federation
-research so other community instances can interoperate without a centre.
+Donghua (Chinese animation) as a first-class catalog category beside anime.
+Adapted games only as catalog neighbours: when a game is adapted from, or
+adapted into, an anime/manga franchise, it appears on that franchise page
+as metadata — we are not becoming a general games tracker.
+Scene-identification bridge (trace.moe-style, metadata answer only).
+**Public developer API** in a later phase, once the platform is stable, with
+the same privacy rules: fans and developers can build clients and tools on
+open data, never on other people's private lists. Federation research so
+other community instances can interoperate without a centre.
 Each addition must pass the Tier 1 constitution first.
+
+
+### 4.21 Invented for our fans — new ideas, all buildable
+
+Beyond collecting known features, we invent where fans have a real itch.
+Every idea below is possible with metadata, community data and first-party
+records only — no science fiction, no piracy, no tracking:
+
+1. **Continue-the-Story Path.** Finished the anime? One page shows the exact
+   manga chapter / light-novel volume where the story continues, the next
+   season/movie order, and what is filler — a guided path across media.
+2. **Spoiler Shield.** Your progress travels with you: character pages,
+   discussions, tags, quotes and recommendations hide anything beyond the
+   episode/chapter you reached, everywhere on the site.
+3. **Language Passport.** Set your languages once (e.g. Tamil dub, Hindi dub,
+   English sub). Every entry, calendar and recommendation instantly shows
+   what exists for *you*, and alerts fire only for your languages.
+4. **Adaptation Radar.** Follow a manga/manhwa/novel and get alerted the
+   moment an anime/donghua adaptation is announced, cast, dated or dubbed.
+5. **Backlog Doctor.** Your Planning list, diagnosed: total hours, finished
+   vs airing, dubbed in your language, shortest-first and mood-based
+   prescriptions — "clear 3 shows this month in 6 hours."
+6. **Franchise Completion Ring.** One ring per franchise: seasons, movies,
+   OVAs, manga, novel — what you finished, what remains, in watch/read order.
+7. **Memory Lane.** Anniversaries of your fan life: "1 year since you
+   finished Frieren", your first anime, seasonal yearbook pages — computed
+   from your own dates, shareable as cards.
+8. **Character Birthday Calendar.** Daily character birthdays from the
+   encyclopedia, your favourites highlighted, club celebration threads.
+9. **People Paths.** Follow a voice actor, director, composer or mangaka and
+   walk their whole filmography as a path, marking what you've seen.
+10. **Accessibility & Content Info.** Community-verified metadata: subtitle/
+    dub availability by language, content-warning tags (gore, flashing
+    lights), episode runtimes — so every fan can choose safely.
+11. **Random Pick, Fairly.** Can't decide? A slot-machine pick from your own
+    Planning list with your filters (finished, dubbed, under 13 episodes) —
+    no algorithm, your list, your rules.
+12. **Season Survival Kit.** Before each season: your watchlist builder,
+    dub/sub schedule in your timezone, club picks, and a mid-season
+    "drop/keep" review from your own scores.
+13. **Quote Cards.** Spoiler-gated famous lines with episode/chapter source,
+    turned into shareable cards with full credit — text metadata only.
+14. **Export Capsule.** One file containing your whole fan life here (lists,
+    shelves, collection, clubs, notes) in open formats, restorable anywhere.
+    Leaving must always be as easy as joining.
+
+Each invented feature enters through the same gate as everything else:
+community discussion, Tier 1 check, phase assignment, acceptance test.
 
 ## 5. The internal tracker — how it actually works
 
