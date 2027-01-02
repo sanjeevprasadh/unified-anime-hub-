@@ -113,9 +113,15 @@ Every item above became a feature below.
 
 ### 4.3 Franchise bundles (Phase 2)
 
-- **What:** seasons/movies/OVAs/spin-offs grouped under one franchise, with a
-  profile toggle: count the franchise as 1, or count every entry separately.
-  Push out individual spin-offs if you want.
+- **What:** seasons/movies/OVAs/spin-offs grouped under one franchise.
+  **Bundling is fully optional, at three levels:** (1) turn bundling **off
+  totally** on your profile — every entry counts separately, everywhere;
+  (2) turn off **one single franchise bundle** — that franchise counts
+  entry-by-entry while others stay bundled; (3) **remove/push out one entry**
+  from a bundle in your view — e.g. count a spin-off separately while the
+  main series stays bundled. Your choices change only your profile, counts
+  and shelves; the community catalog definition stays intact for everyone
+  else, and every choice is reversible.
 - **How:** bundles are a **view layer only** over per-entry Internal IDs —
   grouping never merges data, so an OVA score can never overwrite the main
   series. Community-curated bundle definitions, steward-verified.
@@ -345,10 +351,12 @@ community discussion, Tier 1 check, phase assignment, acceptance test.
   anti-brigading checks and published counts. This is recognition by fans,
   not an industry award and not a popularity harvest.
 
-**Every entry belongs to a franchise.** Each anime/manga entry (Internal ID)
-is a member of exactly one franchise bundle — even a standalone movie is a
-single-entry bundle — so counting, completion rings, watch order and voting
-categories always have a consistent home. Entries can additionally appear in
+**Every entry belongs to a franchise in the catalog.** Each anime/manga entry
+(Internal ID) is a member of exactly one franchise bundle — even a
+standalone movie is a single-entry bundle — so counting, completion rings,
+watch order and voting categories always have a consistent home. This is
+catalog structure only: how bundles appear on *your* profile is your choice
+(off totally, off per-franchise, or push out single entries — see §4.3). Entries can additionally appear in
 curated collections (e.g. "Studio Ghibli films") without leaving their
 franchise.
 
