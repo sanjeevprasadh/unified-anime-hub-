@@ -201,6 +201,80 @@ want a home here. **Equal peer, never forced, never prioritised** over
 external trackers. A fan with no external tracker gets full value; a fan
 with three trackers loses nothing by also enabling it.
 
+
+### 4.13 Clubs, challenges and watching together (Phase 3)
+
+- **What:** fan clubs (by city, college, genre or franchise), seasonal
+  challenges ("finish 5 winter shows"), reading clubs, and watch-together
+  planning: shared Planning lists, "neither of us has seen it" picker,
+  scheduled rewatch events with spoiler-safe episode threads.
+- **How:** clubs are community spaces with their own moderators under the
+  Code of Conduct; challenges are opt-in, computed from first-party/native
+  or user-confirmed data, never from harvested external lists. We coordinate
+  watching; we never stream anything.
+
+### 4.14 Events, conventions and anime movies (Phase 3)
+
+- **What:** convention/meetup calendar, anime movie theatre-release tracker
+  by country/city (release dates, sub/dub versions, booking-open alerts as
+  plain-text information), club screening announcements.
+- **How:** community-submitted, steward-verified event records with dates and
+  city; no ticket selling, no booking links that violate platform rules —
+  information only, so a fan never misses a film like a limited theatrical
+  run in their city.
+
+### 4.15 Physical collection: manga volumes, figures, merch (Phase 3)
+
+- **What:** track what you *own*, not only what you read: ISBN barcode scan
+  for manga volumes, owned/missing volume grids, edition/format/language
+  tracking, wishlist, lending tracker (who has my Vol. 3, since when),
+  condition and shelf organisation, figures/merch showcase.
+- **How:** ISBN lookup against open book catalogues; collection data is
+  first-party and exportable; duplicate warning when scanning in a shop.
+  Free forever like every core feature — no 50-volume paywall.
+
+### 4.16 Music: OP/ED and soundtrack catalogue (Phase 2–3)
+
+- **What:** opening/ending theme credits per entry (song, artist, episodes
+  used), composer/staff pages, personal OP/ED ranking shelves, seasonal
+  theme charts voted by fans.
+- **How:** text metadata only — no audio hosting. Credits are steward-verified
+  catalog data, linked to entries, people and franchises.
+
+### 4.17 Characters, people and studios encyclopedia (Phase 2–3)
+
+- **What:** character pages (appearances, voice actors by language),
+  people pages (seiyuu, directors, mangaka, composers — full filmography),
+  studio pages (catalogue, active years, style tags), seiyuu cross-matrix
+  ("these two voices together"), character ranking shelves.
+- **How:** one encyclopedia graph on Internal IDs: entry ↔ character ↔ person
+  ↔ studio. Spoiler-gated character details by your progress.
+
+### 4.18 News and announcements, curated (Phase 3)
+
+- **What:** season announcements, sequel confirmations, dub announcements,
+  hiatus/return news — filtered to franchises you follow, in your language.
+- **How:** steward-curated records linked to catalog entries (not scraped
+  articles, no copied text); every item names its source type and date.
+  Follow a franchise once, hear only what matters to you.
+
+### 4.19 Fan creativity and learning (Phase 3–4)
+
+- **What:** fan-art/cosplay showcase (external image links only, allowlist +
+  report tool, creator credit required), AMV/edit credits directory,
+  Japanese-learning corner (title/character name readings, common terms
+  glossary), spoiler-safe quote collection.
+- **How:** showcase, never hosting; strict credit and takedown rules;
+  learning content is community-written and reviewed.
+
+### 4.20 Wider ecosystem, gated (Phase 4, community vote)
+
+Donghua and adapted games as catalog neighbours where they connect to anime
+franchises; scene-identification bridge (trace.moe-style, metadata answer
+only); public API for fan developers with the same privacy rules; federation
+research so other community instances can interoperate without a centre.
+Each addition must pass the Tier 1 constitution first.
+
 ## 5. The internal tracker — how it actually works
 
 Think of it as a **translator + post office** between you and each tracker.
@@ -315,3 +389,82 @@ vendor lock-in. See Stack & Hosting Decision.
 
 *This blueprint evolves by community consensus. Propose changes by issue or
 pull request.*
+
+## 9. System components — what a developer builds
+
+No code lives in this blueprint, but every component a developer must build
+is named here, with its job and its boundaries:
+
+| Component | Job | Boundaries |
+|---|---|---|
+| Web app (PWA) | Profile-first UI, tracker workspace, calendar, discovery; offline snapshot + queued updates | Works on low-end phones; accessibility and regional-language UI |
+| Internal API | One API the web/app clients use; auth, lists, signals, profiles | Versioned; public developer API later under same privacy rules |
+| Catalog service | Entries, relations, bundles, characters/people/studios, OP/ED credits | Metadata only; steward-verified; cached, never scraped in violation of terms |
+| ID-mapping service | Internal ID ↔ AniList/MAL/Kitsu/MangaUpdates/AniDB/IMDb/TMDb | Legal open datasets + steward queue; confidence + audit trail |
+| Sync Manager | Signal dispatch, per-tracker adapters, retry queue, conflict holding | Official APIs + user OAuth only; rate budgets; no silent overwrites |
+| Adapters (one per tracker) | Translate internal signal ⇄ tracker API format | Isolated: one tracker's API change touches one adapter |
+| Ratings cache | Multi-source scores with refresh timestamps | Server-cached; freshness always shown |
+| Dub verification service | Votes, thresholds, dub calendar/progress | Anonymous voting; plain-text platform names; no links |
+| Notification service | Episode/dub/chapter/hiatus/event reminders, digest | Per-title/per-language switches, quiet hours, timezone-aware |
+| Profile & share service | `/@username`, shelves, themes/sandboxed CSS, share images, recaps | Visitors read-only; on-device computation for external data |
+| Community service | Clubs, challenges, discussions, awards, events | Spoiler-gating by progress; Code of Conduct; public mod logs |
+| Collection service | ISBN volumes, missing-volume grids, lending, wishlist | First-party data; fully exportable |
+| Moderation & steward tools | Catalog corrections, mapping fixes, reports, status page | Public response times and decision logs |
+| Native tracker (Phase 4) | First-party list on Internal IDs | Equal peer destination for the same signals |
+| Ops | Backups, monitoring, public status, ledger reporting | Donation-funded; cost ceiling published |
+
+**Proposed repository shape** (community to confirm): `apps/web`,
+`apps/api`, `packages/adapters/{anilist,mal,kitsu,mangaupdates}`,
+`packages/catalog`, `packages/sync`, `docs/`, `infra/` (Docker Compose).
+**Developer commands the project must support from day one** (exact tooling
+chosen with the stack): clone → install → run locally with seeded demo data
+→ run tests → run the acceptance suite for the current phase. A new
+contributor reaching a running local stack from the README alone is a
+Phase A acceptance test.
+
+**Screens (Phase B MVP):** landing/profile, connect-trackers, mismatch hub,
+workspace list, entry page, search/discovery, calendar, settings/sync log.
+Later: dub hub, clubs, events, collection, encyclopedia, awards.
+
+**Roles:** visitor (read-only), fan (own lists/profile), club moderator,
+data steward (catalog/mapping/dub verification), maintainer (code/releases),
+ledger keeper (donations reporting). No role can sell data, add paywalls or
+override Tier 1 — governance is in [GOVERNANCE.md](../GOVERNANCE.md).
+
+## 10. User journeys (start to end)
+
+1. **New fan:** opens a bio link → sees a profile → joins → connects AniList
+   → master-tracker alignment with loss report → updates once, syncs
+   everywhere → shares their top shelves back to their own bio.
+2. **Dub fan:** follows a franchise → Tamil dub announced → per-language
+   reminder → dub progress tracked separately → votes to verify the dub for
+   the next fan.
+3. **Collector:** scans manga volumes → missing-volume grid → wishlist →
+   lends Vol. 3 to a friend → lending reminder → collection on their profile.
+4. **Club fan:** joins a city club → seasonal challenge → watch-together
+   picker → spoiler-safe episode threads → convention meetup from the events
+   calendar.
+5. **Contributor:** reads this blueprint → picks a component → runs the stack
+   locally → opens a PR → human-reviewed, AGPL, credited.
+
+## 11. Glossary
+
+- **Internal ID:** our per-entry identifier (each season/movie/OVA its own).
+- **Signal:** one user update ("progress 7 → 8") dispatched to trackers.
+- **Adapter:** translator module for one tracker's API.
+- **Bundle:** franchise grouping as a view; never merges entry data.
+- **Master tracker:** the user's most accurate external list, used to align.
+- **Loss report:** pre-sync disclosure of anything that cannot move exactly.
+- **Steward:** community volunteer verifying catalog/mapping/dub data.
+- **Tier 1:** the non-negotiable constitution in §2.
+
+## 12. Completeness checklist
+
+Every section of the original Master Planning Guide maps into this blueprint:
+philosophy/zero-piracy (§2), Internal ID architecture (§5), franchise
+bundling (§4.3), dub verification (§4.4), mismatch hub (§4.2), multi-source
+ratings (§4.5), title localisation + novel gate (§4.7, §4.9), top shelves +
+`/@username` (§4.8), additional workspace modules (§4.6, §4.9–§4.20),
+privacy/ledger/roadmap (§2, §6, §8) — plus the 2027-01-02 fan-wanted
+features research (§3, §4.1–§4.12) and ecosystem ideas (§4.13–§4.20).
+If a feature is ever added to the project, it is added here first.
