@@ -176,7 +176,7 @@ Every item above became a feature below.
   watch-order guides + sequel/prequel story map, filler/canon guides,
   spoiler-safe tags and discussions, studio/staff/voice-actor explorer,
   OP/ED credits (text only), merch/collection showcase (external image links
-  only, allowlist + report tool), community awards with anonymous voting.
+  only, allowlist + report tool).
 - **How:** no opaque feed. Recommendations state their reasons; tags are
   spoiler-gated by your progress.
 
@@ -330,6 +330,27 @@ records only — no science fiction, no piracy, no tracking:
 
 Each invented feature enters through the same gate as everything else:
 community discussion, Tier 1 check, phase assignment, acceptance test.
+
+
+### 4.22 Seasonal & yearly fan voting — community awards (Phase 3)
+
+- **What:** fans vote for the best anime of each season, best of the year,
+  best by genre, best OP/ED, best character and more — including voting for
+  **past seasons and past years**, so history can be re-judged by today's
+  fans. Yearly top-anime lists become a permanent community record.
+- **How:** open nominations, anonymous voting, public tallies. One fan, one
+  vote per category; results computed only from votes on our own platform
+  (first-party anonymous counters — never from external tracker data).
+  Categories and rules are decided by community consensus each cycle, with
+  anti-brigading checks and published counts. This is recognition by fans,
+  not an industry award and not a popularity harvest.
+
+**Every entry belongs to a franchise.** Each anime/manga entry (Internal ID)
+is a member of exactly one franchise bundle — even a standalone movie is a
+single-entry bundle — so counting, completion rings, watch order and voting
+categories always have a consistent home. Entries can additionally appear in
+curated collections (e.g. "Studio Ghibli films") without leaving their
+franchise.
 
 ## 5. The internal tracker — how it actually works
 
