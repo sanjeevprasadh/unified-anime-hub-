@@ -3,6 +3,8 @@
 **A community-maintained, open-source, all-in-one hub for anime and manga fans — by fans, for fans, owned by no one.**
 
 > Status: **planning / foundation stage.** No public service is running yet. This repository exists first to explain the idea, agree the rules in public, and invite contributors before code is written.
+>
+> **Start here: [docs/MASTER-BLUEPRINT.md](docs/MASTER-BLUEPRINT.md)** — the one document with everything: every feature, how it works, and how we will build it, written for fans first.
 
 ## Why this exists
 
